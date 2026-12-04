@@ -1,0 +1,225 @@
+{
+  "_guia_rapida": {
+    "estados_carrera": ["Pendiente", "En curso", "Finalizada"],
+    "fases_validas": ["Tirada", "Movimiento", "Compra", "Pasiva"],
+    "colores_dados": ["Amarillo", "Rojo", "Azul", "Verde", "Morado", "Naranja", "Negro", "Blanco"],
+    "nota_jugadores": "En los resultados de cada carrera puedes usar tanto el id ('j1', 'j2', 'j3') como el nombre exacto del jugador.",
+    "nota_fotos": "Guarda las fotos en la carpeta 'fotos/' y escribe la ruta relativa, por ejemplo: 'fotos/carrera1-meta.jpg'. Déjalo en '' si no hay foto."
+  },
+  "campeonato": {
+    "titulo": "Copa Cubitos",
+    "edicion": "1.ª Edición · Liga de 3",
+    "pistaActivaTexto": "Carrera 1 en juego"
+  },
+  "sistemaPuntuacion": {
+    "primero": 5,
+    "segundo": 3,
+    "tercero": 1,
+    "puntoExtra": 1
+  },
+  "jugadores": [
+    {
+      "id": "j1",
+      "nombre": "Jugador 1",
+      "avatar": "🟥",
+      "acento": "#ff4d6d"
+    },
+    {
+      "id": "j2",
+      "nombre": "Jugador 2",
+      "avatar": "🟦",
+      "acento": "#00bbf9"
+    },
+    {
+      "id": "j3",
+      "nombre": "Jugador 3",
+      "avatar": "🟨",
+      "acento": "#fee440"
+    }
+  ],
+  "habilidadesActivas": {
+    "carreraReferencia": "Carrera 1: Nada sale bien",
+    "setNombre": "Set Inicial Recomendado (Juego Base)",
+    "cartas": [
+      {
+        "color": "Amarillo",
+        "nombre": "El Gran Queso [Ajustar]",
+        "coste": 3,
+        "simbolo": "🧀",
+        "etiquetaSimbolo": "Queso",
+        "carasEspeciales": "1 cara 🧀 · 2 caras 💰",
+        "fase": "Compra",
+        "descripcion": "[Ajustar texto exacto] Obtén +3 monedas para gastar en esta fase de Compra (o mueve 1 casilla en la pista de aficionados)."
+      },
+      {
+        "color": "Rojo",
+        "nombre": "Líder del Pelotón [Ajustar]",
+        "coste": 4,
+        "simbolo": "🦀",
+        "etiquetaSimbolo": "Cangrejo",
+        "carasEspeciales": "2 caras 🦀",
+        "fase": "Tirada",
+        "descripcion": "[Ajustar texto exacto] Puedes volver a tirar hasta 2 dados de tu zona activa que no hayan mostrado aciertos."
+      },
+      {
+        "color": "Azul",
+        "nombre": "Lancha Motora [Ajustar]",
+        "coste": 4,
+        "simbolo": "💧",
+        "etiquetaSimbolo": "Agua",
+        "carasEspeciales": "2 caras 💧",
+        "fase": "Movimiento",
+        "descripcion": "[Ajustar texto exacto] En esta fase puedes cruzar casillas de agua pagando 1 movimiento menos por cada símbolo obtenido."
+      },
+      {
+        "color": "Verde",
+        "nombre": "Trébol de la Suerte [Ajustar]",
+        "coste": 2,
+        "simbolo": "🍀",
+        "etiquetaSimbolo": "Trébol",
+        "carasEspeciales": "2 caras 🍀",
+        "fase": "Tirada",
+        "descripcion": "[Ajustar texto exacto] Si te plantas sin pifiar, roba y añade 1 dado adicional de tu reserva a tu zona de tirada."
+      },
+      {
+        "color": "Morado",
+        "nombre": "Chistera Mágica [Ajustar]",
+        "coste": 5,
+        "simbolo": "🔮",
+        "etiquetaSimbolo": "Magia",
+        "carasEspeciales": "2 caras 🔮",
+        "fase": "Compra",
+        "descripcion": "[Ajustar texto exacto] Puedes descartar de forma permanente 1 dado gris inicial de tu zona de descarte y ganar +2 monedas."
+      },
+      {
+        "color": "Naranja",
+        "nombre": "Propulsor Turbo [Ajustar]",
+        "coste": 5,
+        "simbolo": "🚀",
+        "etiquetaSimbolo": "Cohete",
+        "carasEspeciales": "1 cara 🚀 · 1 cara 🏃",
+        "fase": "Movimiento",
+        "descripcion": "[Ajustar texto exacto] Avanza +3 casillas adicionales. Si terminas tu movimiento exactamente junto a otro corredor, avanza +1 extra."
+      },
+      {
+        "color": "Negro",
+        "nombre": "Chatarra Explosiva [Ajustar]",
+        "coste": 3,
+        "simbolo": "💣",
+        "etiquetaSimbolo": "Bomba",
+        "carasEspeciales": "2 caras 💣",
+        "fase": "Pasiva",
+        "descripcion": "[Ajustar texto exacto] Efecto permanente mientras esté en tu zona activa: si pifias, aún puedes obtener 2 monedas o avanzar 1 en la grada."
+      },
+      {
+        "color": "Blanco",
+        "nombre": "Mascota Fiel [Ajustar]",
+        "coste": 6,
+        "simbolo": "⭐",
+        "etiquetaSimbolo": "Estrella",
+        "carasEspeciales": "2 caras ⭐ · 1 cara 🏃",
+        "fase": "Movimiento",
+        "descripcion": "[Ajustar texto exacto] Avanza +2 casillas y obtén +2 monedas para la siguiente fase de Compra."
+      }
+    ],
+    "draftVenganzaRespectoAnterior": {
+      "activo": false,
+      "resumen": "Carrera inaugural en curso: se utiliza el set inicial completo sin cambios previos.",
+      "cambios": [
+        {
+          "elegidoPor": "Jugador 3 (3.º en carrera anterior)",
+          "color": "Rojo",
+          "cartaSaliente": "Ejemplo Carta Anterior",
+          "cartaEntrante": "Ejemplo Carta Nueva",
+          "motivo": "Ejemplo de formato para activar en la Carrera 2 cambiando 'activo' a true."
+        }
+      ]
+    }
+  },
+  "carreras": [
+    {
+      "numero": 1,
+      "nombre": "Nada sale bien",
+      "estado": "En curso",
+      "fecha": "Pendiente de cierre",
+      "podio": {
+        "primero": "",
+        "segundo": "",
+        "tercero": ""
+      },
+      "puntoExtra": {
+        "jugador": "",
+        "motivo": "Por definir (+1 pt extra)"
+      },
+      "fotoMeta": "",
+      "draftVenganza": {
+        "cambioTercero": "Pendiente al finalizar la Carrera 1 (el 3.º elige qué color cambiar para Derrapando).",
+        "cambioSegundo": "Pendiente al finalizar la Carrera 1 (el 2.º elige otro color para Derrapando).",
+        "notas": ""
+      }
+    },
+    {
+      "numero": 2,
+      "nombre": "Derrapando",
+      "estado": "Pendiente",
+      "fecha": "Próximamente",
+      "podio": {
+        "primero": "",
+        "segundo": "",
+        "tercero": ""
+      },
+      "puntoExtra": {
+        "jugador": "",
+        "motivo": ""
+      },
+      "fotoMeta": "",
+      "draftVenganza": {
+        "cambioTercero": "",
+        "cambioSegundo": "",
+        "notas": ""
+      }
+    },
+    {
+      "numero": 3,
+      "nombre": "Tanteando las aguas",
+      "estado": "Pendiente",
+      "fecha": "Próximamente",
+      "podio": {
+        "primero": "",
+        "segundo": "",
+        "tercero": ""
+      },
+      "puntoExtra": {
+        "jugador": "",
+        "motivo": ""
+      },
+      "fotoMeta": "",
+      "draftVenganza": {
+        "cambioTercero": "",
+        "cambioSegundo": "",
+        "notas": ""
+      }
+    },
+    {
+      "numero": 4,
+      "nombre": "Aguas movedizas",
+      "estado": "Pendiente",
+      "fecha": "Gran Final",
+      "podio": {
+        "primero": "",
+        "segundo": "",
+        "tercero": ""
+      },
+      "puntoExtra": {
+        "jugador": "",
+        "motivo": ""
+      },
+      "fotoMeta": "",
+      "draftVenganza": {
+        "cambioTercero": "",
+        "cambioSegundo": "",
+        "notas": "Última carrera del campeonato (no hay Draft posterior)."
+      }
+    }
+  ]
+}

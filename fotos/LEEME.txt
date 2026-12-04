@@ -1,0 +1,5 @@
+Coloca aquí las fotos de la línea de meta de cada sesión (por ejemplo: carrera1-meta.jpg, carrera2-meta.jpg).
+Después, indica su ruta en datos.json dentro del campo "fotoMeta" de la carrera correspondiente:
+"fotoMeta": "fotos/carrera1-meta.jpg"
+
+Este archivo garantiza que Git incluya la carpeta fotos/ al subir el proyecto a GitHub.

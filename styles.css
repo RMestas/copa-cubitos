@@ -1,0 +1,1264 @@
+/* ==========================================================================
+   COPA CUBITOS — Hoja de estilos Mobile-First
+   Estética vibrante de carreras y dados con modo oscuro de alto contraste
+   ========================================================================== */
+
+:root {
+  /* Superficies y fondos */
+  --bg-base: #0b0f19;
+  --bg-elevated: #131a2a;
+  --bg-card: #182136;
+  --bg-card-hover: #1e2942;
+  --bg-glass: rgba(15, 22, 36, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Tipografía */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Acentos de marca / carreras */
+  --brand-accent: #ff7b00;
+  --brand-gold: #ffd60a;
+  --brand-emerald: #10b981;
+  --brand-cyan: #00bbf9;
+
+  /* Colores exactos de los 8 dados de Cubitos */
+  --die-amarillo: #ffd60a;
+  --die-rojo: #ff3355;
+  --die-azul: #00a8ff;
+  --die-verde: #22c55e;
+  --die-morado: #a855f7;
+  --die-naranja: #ff7b00;
+  --die-negro: #3b4252;
+  --die-blanco: #f1f5f9;
+
+  /* Medidas y layout */
+  --nav-height: 68px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(255, 123, 0, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(0, 187, 249, 0.1), transparent 42%);
+  color: var(--text-primary);
+  line-height: 1.45;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 24px);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CABECERA Y TIRA DE META AJEDREZADA
+   ========================================================================== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.checkered-strip {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f8fafc 0px,
+    #f8fafc 12px,
+    #1e293b 12px,
+    #1e293b 24px
+  );
+  opacity: 0.85;
+}
+
+.header-inner {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-cube {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 2px 6px rgba(255, 123, 0, 0.35));
+}
+
+.brand-text h1 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-text p {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.live-race-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #6ee7b7;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-race-pill.finished-all {
+  background: rgba(255, 214, 10, 0.14);
+  border-color: rgba(255, 214, 10, 0.4);
+  color: var(--brand-gold);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 2s infinite;
+}
+
+.live-race-pill.finished-all .pulse-dot {
+  background: var(--brand-gold);
+  animation: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL Y CABECERAS DE SECCIÓN
+   ========================================================================== */
+
+.app-main {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 14px 14px 12px;
+}
+
+.tab-panel {
+  animation: fadeSlide 0.2s ease-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-hero {
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-accent);
+  margin-bottom: 2px;
+}
+
+.section-hero h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.muted-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Estados de carga y error */
+.status-banner,
+.error-banner {
+  max-width: 600px;
+  margin: 32px 16px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.error-banner {
+  border-color: rgba(255, 51, 85, 0.5);
+  background: rgba(255, 51, 85, 0.1);
+  color: #fecdd3;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 10px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--brand-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   PESTAÑA 1: HABILIDADES — FILTROS RÁPIDOS Y TARJETAS DE DADO
+   ========================================================================== */
+
+.phase-filters-wrapper {
+  position: sticky;
+  top: 57px;
+  z-index: 30;
+  margin: 0 -14px 14px;
+  padding: 8px 14px;
+  background: rgba(11, 15, 25, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.phase-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.phase-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filter-chip:active {
+  transform: scale(0.96);
+}
+
+.filter-chip.active {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #0b0f19;
+  box-shadow: 0 4px 14px rgba(255, 123, 0, 0.35);
+}
+
+.chip-count {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.filter-chip.active .chip-count {
+  background: rgba(11, 15, 25, 0.22);
+  color: #0b0f19;
+}
+
+/* Grid de Cartas de Habilidad */
+.abilities-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 660px) {
+  .abilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+.ability-card {
+  --die-color: var(--brand-accent);
+  --die-badge-text: #0b0f19;
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-left: 6px solid var(--die-color);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+/* Mapeo cromático exacto de los 8 dados */
+.ability-card[data-color="Amarillo"] {
+  --die-color: var(--die-amarillo);
+  --die-badge-text: #0b0f19;
+}
+.ability-card[data-color="Rojo"] {
+  --die-color: var(--die-rojo);
+  --die-badge-text: #ffffff;
+}
+.ability-card[data-color="Azul"] {
+  --die-color: var(--die-azul);
+  --die-badge-text: #061320;
+}
+.ability-card[data-color="Verde"] {
+  --die-color: var(--die-verde);
+  --die-badge-text: #051b0e;
+}
+.ability-card[data-color="Morado"] {
+  --die-color: var(--die-morado);
+  --die-badge-text: #ffffff;
+}
+.ability-card[data-color="Naranja"] {
+  --die-color: var(--die-naranja);
+  --die-badge-text: #0b0f19;
+}
+.ability-card[data-color="Negro"] {
+  --die-color: #64748b;
+  --die-badge-text: #f8fafc;
+  border-left-color: #0f172a;
+  box-shadow: inset 3px 0 0 #94a3b8, var(--shadow-card);
+}
+.ability-card[data-color="Blanco"] {
+  --die-color: var(--die-blanco);
+  --die-badge-text: #0f172a;
+}
+
+.ability-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 75%);
+}
+
+.die-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* Cubo 3D táctil del dado */
+.die-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--die-color);
+  color: var(--die-badge-text);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ability-card[data-color="Negro"] .die-icon-box {
+  background: #111622;
+  border: 1.5px solid #64748b;
+}
+
+.die-titles {
+  min-width: 0;
+}
+
+.die-color-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--die-color);
+}
+
+.ability-card[data-color="Negro"] .die-color-label {
+  color: #cbd5e1;
+}
+
+.ability-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* Coste estilo moneda de Cubitos */
+.cost-coin {
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe66d, #f59e0b);
+  color: #1c1300;
+  border: 2px solid #fef08a;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.32);
+  line-height: 1;
+}
+
+.cost-coin-val {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.cost-coin-lbl {
+  font-size: 0.54rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ability-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 9px;
+}
+
+/* Etiquetas de Fase */
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.phase-badge[data-fase="Tirada"] {
+  background: rgba(0, 187, 249, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(0, 187, 249, 0.35);
+}
+
+.phase-badge[data-fase="Movimiento"] {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.phase-badge[data-fase="Compra"] {
+  background: rgba(255, 214, 10, 0.15);
+  color: #fde047;
+  border: 1px solid rgba(255, 214, 10, 0.35);
+}
+
+.phase-badge[data-fase="Pasiva"] {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.38);
+}
+
+.faces-tag {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.ability-desc {
+  padding: 0 14px 14px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+/* Estado vacío del filtro */
+.empty-filter-state {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.btn-reset-filter {
+  margin-top: 12px;
+  background: var(--brand-accent);
+  color: #0b0f19;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Sección colapsable Draft de Venganza */
+.revenge-draft-accordion {
+  margin-top: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.revenge-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.revenge-summary::-webkit-details-marker {
+  display: none;
+}
+
+.revenge-summary-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.revenge-icon {
+  font-size: 1.25rem;
+}
+
+.revenge-summary-title strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.revenge-sub {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.chevron {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.revenge-draft-accordion[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.revenge-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.draft-swap-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.draft-swap-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.draft-swap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.draft-color-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.color-pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.draft-cards-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.card-old {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.card-arrow {
+  color: var(--brand-accent);
+  font-weight: 800;
+}
+
+.card-new {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PESTAÑA 2: CLASIFICACIÓN — PODIO Y TABLA RESUMEN
+   ========================================================================== */
+
+.podium-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  align-items: end;
+  gap: 8px;
+  margin: 18px 0 18px;
+  padding-top: 8px;
+}
+
+.podium-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.podium-player-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  padding: 12px 6px 10px;
+  position: relative;
+}
+
+.podium-slot.rank-1 .podium-player-card {
+  border-color: rgba(255, 214, 10, 0.55);
+  background: linear-gradient(180deg, rgba(255, 214, 10, 0.14), var(--bg-card) 65%);
+  box-shadow: 0 -4px 20px rgba(255, 214, 10, 0.14);
+}
+
+.podium-crown {
+  font-size: 1.35rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.podium-avatar {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.podium-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.podium-points {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--brand-gold);
+  line-height: 1.1;
+}
+
+.podium-points span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.podium-meta {
+  margin-top: 4px;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.podium-pedestal {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  color: #0b0f19;
+}
+
+.podium-slot.rank-1 .podium-pedestal {
+  height: 54px;
+  background: linear-gradient(180deg, #ffd60a, #f59e0b);
+}
+
+.podium-slot.rank-2 .podium-pedestal {
+  height: 38px;
+  background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+}
+
+.podium-slot.rank-3 .podium-pedestal {
+  height: 28px;
+  background: linear-gradient(180deg, #fb923c, #c2410c);
+  color: #fff7ed;
+}
+
+/* Superficie de Tabla */
+.card-surface {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card-surface-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-surface-header h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.badge-subtle {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.standings-table th,
+.standings-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.standings-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.2);
+  font-weight: 800;
+}
+
+.standings-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.standings-table .col-player {
+  text-align: left;
+  padding-left: 10px;
+}
+
+.player-cell-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.player-color-bar {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.standings-table .col-total {
+  font-weight: 900;
+  color: var(--brand-gold);
+  font-size: 0.95rem;
+  background: rgba(255, 214, 10, 0.06);
+}
+
+.pts-empty {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.extra-pill {
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+/* Caja de reglas de puntuación */
+.rules-box {
+  margin-top: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.rules-group h4 {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.rules-group ol {
+  padding-left: 18px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PESTAÑA 3: CARRERAS (CALENDARIO E HISTORIAL)
+   ========================================================================== */
+
+.races-timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.race-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.race-card[data-estado="En curso"] {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+}
+
+.race-card[data-estado="Finalizada"] {
+  border-color: rgba(255, 214, 10, 0.3);
+}
+
+.race-card-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+}
+
+.race-num-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--brand-accent);
+}
+
+.race-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.race-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.race-status-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.race-status-badge[data-estado="En curso"] {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.race-status-badge[data-estado="Finalizada"] {
+  background: rgba(255, 214, 10, 0.16);
+  color: var(--brand-gold);
+  border: 1px solid rgba(255, 214, 10, 0.4);
+}
+
+.race-status-badge[data-estado="Pendiente"] {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.race-card-body {
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Mini podio de la carrera */
+.race-podium-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.race-podium-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 8px;
+  text-align: center;
+}
+
+.race-podium-medal {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  display: block;
+}
+
+.race-podium-player {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.race-podium-player.is-pending {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.race-podium-pts {
+  font-size: 0.7rem;
+  color: var(--brand-gold);
+  font-weight: 700;
+}
+
+/* Punto Extra y Draft en tarjeta de carrera */
+.race-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.83rem;
+}
+
+.race-info-icon {
+  font-size: 1rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.race-info-content strong {
+  color: var(--text-primary);
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.race-info-content p {
+  color: var(--text-secondary);
+}
+
+.race-draft-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+/* Foto de línea de meta */
+.finish-photo-wrap {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.finish-photo-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.finish-photo-btn img {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+}
+
+.finish-photo-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.finish-photo-placeholder {
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Modal de foto */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 8, 15, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.photo-modal img {
+  max-width: 100%;
+  max-height: 80dvh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.photo-modal-caption {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.photo-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   NAVEGACIÓN INFERIOR FIJA (ESTILO APP MÓVIL)
+   ========================================================================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(13, 18, 30, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 100%;
+}
+
+.nav-item {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item:active {
+  transform: scale(0.94);
+}
+
+.nav-item.active {
+  color: var(--brand-gold);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--brand-gold);
+  box-shadow: 0 2px 10px rgba(255, 214, 10, 0.6);
+}
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
